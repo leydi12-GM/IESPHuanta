@@ -1,0 +1,16 @@
+Options -Indexes
+RewriteEngine On
+
+# Bloquear acceso web directo a carpetas internas MVC
+RewriteRule ^(app|config|database)/ - [F,L]
+
+# Raíz del proyecto -> front controller
+RewriteRule ^$ public/index.php [L]
+
+# Archivos estáticos en public/assets
+RewriteRule ^assets/(.*)$ public/assets/$1 [L]
+
+# Cualquier otra ruta MVC -> public/index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ public/index.php?url=$1 [QSA,L]
